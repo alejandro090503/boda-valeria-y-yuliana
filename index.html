@@ -566,7 +566,7 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:600;color:var(--gold)}
 /* ============ COUNTDOWN ============ */
 .countdown{text-align:center;overflow:hidden}
 .countdown-sub{font-family:var(--script);color:var(--gold-deep);font-size:28px;margin-bottom:44px;line-height:1}
-.countdown-grid{display:flex;justify-content:center;gap:clamp(10px,2.5vw,20px);flex-wrap:wrap;font-variant-numeric:tabular-nums;perspective:1200px}
+.countdown-grid{display:flex;justify-content:center;gap:clamp(14px,4vw,26px);flex-wrap:wrap;font-variant-numeric:tabular-nums;perspective:1200px}
 .cd-block{min-width:78px;padding:24px 16px 20px;background:rgba(255,255,255,.82);border:1px solid rgba(120,104,37,.28);box-shadow:0 2px 8px rgba(41,40,0,.06),0 12px 36px -10px rgba(41,40,0,.10),inset 0 1px 0 rgba(255,255,255,.95);position:relative;overflow:hidden;border-radius:8px;backdrop-filter:blur(8px);}
 .cd-block::before{content:"";position:absolute;top:50%;left:12%;right:12%;height:1px;background:linear-gradient(to right,transparent,rgba(120,104,37,.4),rgba(120,104,37,.65),rgba(120,104,37,.4),transparent);}
 .cd-block::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(120,104,37,.04),transparent 70%);pointer-events:none;}
@@ -592,7 +592,7 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:600;color:var(--gold)}
 .itin-text{width:calc(50% - 32px);padding:0 6px;}
 .itin-text--left{text-align:right;margin-right:auto;}
 .itin-text--right{text-align:left;margin-left:auto;}
-.itin-time{font-family:var(--italiana);font-size:17px;letter-spacing:.18em;color:var(--gold);display:block;line-height:1.2;font-weight:400;text-shadow:0 1px 8px rgba(120,104,37,.35);}
+.itin-time{font-family:var(--display);font-size:clamp(21px,5.6vw,25px);letter-spacing:.04em;color:var(--gold-deep);display:block;line-height:1.25;font-weight:600;text-shadow:0 1px 8px var(--bg);}
 .itin-ev{font-family:var(--sans);font-weight:600;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);line-height:1.55;margin-top:4px;word-break:break-word;}
 .itin-sub{font-family:var(--serif);font-style:italic;font-size:11px;color:var(--ink-soft);margin-top:2px;line-height:1.4;}
 
@@ -913,13 +913,12 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
   <section id="familias" class="sec section-surface has-ink" style="text-align:center;overflow:hidden">
     <div class="ink-bg" aria-hidden="true"><i style="background-image:url('ink/ink-top.webp');animation-delay:-3s"></i></div>
     <div class="sec-inner">
-      <div class="eyebrow">Con la bendición de</div>
       <h2>Nos <em class="foil-text foil-d2">Acompañan</em></h2>
 
       <div class="familia-wrap rv" style="margin-top:32px">
         <div class="familia-card levita">
           <div class="familia-role">Padres de Valeria</div>
-          <div class="familia-names">Maria Juliana Palacios Pérez</div>
+          <div class="familia-names">María Juliana Palacios Pérez</div>
           <div class="fam-and-div"></div>
           <div class="familia-names">Miguel Ángel Ortega Mar</div>
           <div class="familia-role" style="margin-top:18px">Hermana</div>
@@ -928,7 +927,7 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
           <div style="border-top:1px solid var(--hair-gold);margin:22px -10px 20px;opacity:.5"></div>
 
           <div class="familia-role">Padres de Yuriana</div>
-          <div class="familia-names">Maria de Lourdes Palacios Palacios</div>
+          <div class="familia-names">María de Lourdes Palacios Palacios</div>
           <div class="fam-and-div"></div>
           <div class="familia-names">Marco Antonio Jiménez Reyes &#10013;&#65039;&#128330;&#65039;</div>
           <div class="familia-role" style="margin-top:18px">Hermano</div>
@@ -947,7 +946,6 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
   <section id="ubicacion" class="sec section-bg has-ink" style="text-align:center;overflow:hidden">
     <div class="ink-bg is-flip" aria-hidden="true"><i style="background-image:url('ink/ink-corner.webp');animation-delay:-5s"></i></div>
     <div class="sec-inner">
-      <div class="eyebrow">Dónde Celebramos</div>
       <h2>La <em class="foil-text foil-d3">Ubicación</em></h2>
       <p class="loc-venue rv">Gotas de Luna. Jardín</p>
       <p class="italiana rv" style="margin-top:10px;margin-bottom:32px;color:var(--gold-deep);font-size:15px;letter-spacing:.25em">Xalapa · Veracruz</p>
@@ -955,19 +953,15 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
       <div class="loc-card rv levita">
         <div class="loc-schedule">
           <div class="loc-sched-item">
-            <div class="loc-sched-label">Recepción</div>
+            <div class="loc-sched-label">Cita</div>
             <div class="loc-sched-time">4:00 p.m.</div>
-          </div>
-          <div class="loc-sched-item">
-            <div class="loc-sched-label">Ceremonia</div>
-            <div class="loc-sched-time">4:10 p.m.</div>
           </div>
         </div>
         <a href="https://maps.app.goo.gl/AUyAtGzXtmYJ9ZQz7" target="_blank" rel="noopener" class="loc-btn">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="flex-shrink:0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
           Cómo llegar
         </a>
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+Valeria+%26+Yuriana&amp;dates=20270417T220000Z/20270418T060000Z&amp;details=Recepci%C3%B3n+4%3A00+PM+%7C+Ceremonia+4%3A10+PM&amp;location=Gotas+de+Luna+Jard%C3%ADn%2C+Xalapa%2C+Veracruz" target="_blank" rel="noopener" class="loc-btn loc-btn-cal">
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+Valeria+%26+Yuriana&amp;dates=20270417T220000Z/20270418T060000Z&amp;details=Cita+4%3A00+PM&amp;location=Gotas+de+Luna+Jard%C3%ADn%2C+Xalapa%2C+Veracruz" target="_blank" rel="noopener" class="loc-btn loc-btn-cal">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="flex-shrink:0"><path d="M19 3h-1V1h-2v2H8V1H6v2H5C3.89 4 3 4.9 3 6v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v10zM7 11h5v5H7z"/></svg>
           Guardar en Calendario
         </a>
@@ -996,7 +990,7 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
     <div class="sec-inner">
       <div class="eyebrow">El Programa del Día</div>
       <h2>El <em class="foil-text foil-d4">Itinerario</em></h2>
-      <p class="italiana rv" style="font-size:14px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);margin-top:14px;margin-bottom:44px;display:block">Sábado 17 de Abril · 2027</p>
+      <p class="italiana rv" style="font-family:var(--display);font-size:clamp(19px,5vw,23px);font-weight:600;font-style:italic;letter-spacing:.02em;text-transform:none;color:var(--ink-soft);margin-top:14px;margin-bottom:44px;display:block">Sábado 17 de Abril · 2027</p>
 
       <div class="itin-wrap">
         <div class="itin-line" aria-hidden="true"></div>
@@ -1042,7 +1036,6 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
     <div class="sec-inner">
       <div class="eyebrow">Código de Vestimenta</div>
       <h2 class="rv"><em class="foil-text foil-d1">Formal</em></h2>
-      <div class="dress-sub rv">Elegancia en cada detalle</div>
 
       <div class="dress-avoid rv" style="margin-top:34px">
         <div class="swatch-group-title">Colores a Evitar</div>
@@ -1120,7 +1113,6 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
     <div class="ink-bg" aria-hidden="true"><i style="background-image:url('ink/ink-oval.webp');animation-delay:-13s"></i></div>
     <div class="sec-inner">
       <div class="eyebrow rv">Mesa de Regalos</div>
-      <h2 class="rv">Un <em class="foil-text foil-d3">Obsequio</em></h2>
 
       <div class="gifts-wrap rv" style="margin-top:36px">
         <p class="gifts-sub">Tu presencia es lo más importante.<br>Si deseas obsequiarnos algo te agradecemos de corazón.</p>
@@ -1142,13 +1134,11 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
     <div class="ink-bg is-flip" aria-hidden="true"><i style="background-image:url('ink/ink-top.webp');animation-delay:-15s"></i></div>
     <div class="sec-inner">
       <div class="eyebrow">Cuenta Regresiva</div>
-      <h2>Contando los <em class="foil-text foil-d4">Días</em></h2>
-      <div class="countdown-sub">Para el gran momento</div>
       <div class="countdown-grid" id="cd">
         <div class="cd-block"><div class="cd-num" id="cd-d">000</div><div class="cd-lbl">Días</div></div>
         <div class="cd-block"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Horas</div></div>
         <div class="cd-block"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Min</div></div>
-        <div class="cd-block"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Seg</div></div>
+        
       </div>
     </div>
   </section>
@@ -1181,7 +1171,7 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
           </svg>
 
           <h2 class="rsvp-title">Tu presencia <em class="foil-text foil-d2">significa</em> todo</h2>
-          <p class="rsvp-text">Por favor confírmanos tu asistencia antes del <strong style="color:var(--gold-deep)">18 de Enero de 2027</strong>. Nos muere de ganas saber que estarás ahí.</p>
+          <p class="rsvp-text">Por favor confírmanos tu asistencia antes del <strong style="color:var(--gold-deep)">18 de Enero de 2027</strong>.</p>
 
           <p id="rsvp-pases-note"></p>
 
