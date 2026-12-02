@@ -802,6 +802,49 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
 
 /* ============ REDUCED MOTION ============ */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}.hero-scroll::after{animation:none}}
+
+/* ═══ RSVP Eterna · nombres asignados (prefijo rsv-) ═══ */
+.rsv-para{margin:0 0 20px}
+.rsv-para-lbl{display:block;font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep)}
+.rsv-hi{display:block;margin-top:8px;font-family:var(--serif);font-weight:600;font-style:normal;font-size:clamp(30px,8.4vw,40px);line-height:1.18;color:var(--ink-soft);overflow-wrap:anywhere;
+  text-shadow:0 0 18px rgba(224,174,186,.85),0 0 34px rgba(224,174,186,.45);animation:rsvGlow 4.5s ease-in-out infinite}
+@keyframes rsvGlow{0%,100%{text-shadow:0 0 14px rgba(224,174,186,.7),0 0 28px rgba(224,174,186,.35)}50%{text-shadow:0 0 22px rgba(224,174,186,.95),0 0 44px rgba(224,174,186,.55)}}
+.rsv-boxes{display:flex;justify-content:center;margin:0 0 16px}
+.rsv-box{min-width:110px;padding:10px 16px 8px;display:flex;flex-direction:column;align-items:center;border:1px solid rgba(120,104,37,.4);background:rgba(255,252,250,.9)}
+.rsv-box-lbl{font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep)}
+.rsv-box-num{font-variant-numeric:lining-nums;font-family:var(--display);font-weight:600;font-size:44px;line-height:1.05;color:var(--ink-soft)}
+.rsv-cnt-note{font-family:var(--serif);font-style:italic;font-weight:500;font-size:17px;line-height:1.5;color:var(--ink-soft);margin:0 0 4px}
+.rsv-asig{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.rsv-persona{padding:14px 12px 12px;background:rgba(255,252,250,.95);border:1px solid rgba(120,104,37,.4);transition:border-color .2s,background .2s}
+.rsv-persona[data-choice="si"]{border-color:var(--accent-deep);background:#FBEFF1}
+.rsv-persona[data-choice="no"]{border-color:#B7A9A0;background:#F6F2EF}
+.rsv-persona.rsv-falta{border-color:#a8455a;box-shadow:0 0 0 3px rgba(168,69,90,.15)}
+.rsv-persona-nombre{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.25;color:var(--ink);margin:0 0 10px;overflow-wrap:anywhere}
+.rsv-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rsv-tbtn{min-height:48px;padding:8px 6px;border:1px solid rgba(120,104,37,.45);background:#fff;cursor:pointer;font-family:var(--serif);font-weight:600;font-size:16px;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.rsv-tbtn:active{transform:scale(.97)}
+.rsv-tbtn.is-yes{background:var(--accent-deep);border-color:var(--accent-deep);color:#FFFAF7}
+.rsv-tbtn.is-no{background:#EFE8E3;border-color:#9C8F86;color:#4A3F38}
+.rsv-tbtn:disabled{opacity:.5;cursor:not-allowed}
+.rsv-send{width:100%;min-height:54px;margin-top:20px;border:none;cursor:pointer;background:var(--ink-soft);color:#FFFAF7;font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.06em}
+.rsv-send:disabled{opacity:.5;cursor:not-allowed}
+.rsv-gracias{padding:4px 4px 0}
+.rsv-gracias-title{font-family:var(--display);font-style:italic;font-weight:600;font-size:28px;line-height:1.25;color:var(--ink-soft);margin-bottom:8px}
+.rsv-gracias-sub{font-family:var(--serif);font-style:italic;font-weight:500;font-size:18px;line-height:1.55;color:var(--ink);margin-bottom:18px}
+.rsv-edit{min-height:46px;padding:10px 24px;border:1px solid var(--gold);background:#FFFCFA;cursor:pointer;font-family:var(--serif);font-weight:600;font-size:16px;color:var(--ink-soft)}
+.rsv-edit:disabled{opacity:.45;cursor:not-allowed}
+.rsv-fb{margin-top:14px;min-height:22px;font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.45;color:var(--ink-soft)}
+.rsv-fb:empty{margin-top:0}
+.rsv-fb.err{color:#9b3b4a}
+@media (prefers-reduced-motion:reduce){.rsv-hi{animation:none}}
+/* ═══ Álbum estándar (QR con blur hasta el día del evento) ═══ */
+.album-qr{width:184px;height:184px;margin:0 auto 22px;background:#fff;padding:6px;border:2px solid rgba(217,191,164,.55);box-shadow:0 6px 24px rgba(0,0,0,.32)}
+.album-qr img{width:100%;height:100%;display:block}
+.album-std.bloqueado .album-qr img{filter:blur(7px);opacity:.75}
+.album-std.bloqueado .album-subir{pointer-events:none;opacity:.45!important}
+.album-std:not(.bloqueado) + .album-aviso{display:none}
+.album-aviso,.album-hint{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.6;color:rgba(255,240,236,.82);margin:16px auto 0;max-width:320px}
+.album-hint{font-size:14px;opacity:.75;margin-top:8px}
 </style>
 </head>
 <body>
@@ -1172,34 +1215,31 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
           <h2 class="rsvp-title">Tu presencia <em class="foil-text foil-d2">significa</em> todo</h2>
           <p class="rsvp-text">Por favor confírmanos tu asistencia antes del <strong style="color:var(--gold-deep)">18 de Enero de 2027</strong>.</p>
 
-          <p id="rsvp-pases-note"></p>
+          <!-- "Esta invitación es para" + nombre (serif legible, nunca script) -->
+          <p class="rsv-para" id="rsvPara" style="display:none">
+            <span class="rsv-para-lbl">Esta invitaci&oacute;n es para</span>
+            <span class="rsv-hi" id="rsvHi"></span>
+          </p>
 
-          <!-- Radio sí / no -->
-          <div class="rsvp-options">
-            <label class="rsvp-opt">
-              <input type="radio" name="asistencia" value="si" checked>
-              Sí asistiré
-            </label>
-            <label class="rsvp-opt">
-              <input type="radio" name="asistencia" value="no">
-              No asistiré
-            </label>
+          <!-- BANDEJA (se cierra al confirmar) -->
+          <div id="rsvBandeja">
+            <div class="rsv-boxes" id="rsvBoxes" style="display:none">
+              <div class="rsv-box"><span class="rsv-box-lbl">Pases</span><span class="rsv-box-num" id="rsvPasesNum">1</span></div>
+            </div>
+            <p class="rsv-cnt-note" id="rsvAsigNota" style="display:none">Indica si asistir&aacute; cada persona de tu invitaci&oacute;n.</p>
+            <!-- Una tarjeta por persona asignada (el JS crea .rsv-persona) -->
+            <div class="rsv-asig" id="rsvAsig" style="display:none"></div>
+            <button class="rsv-send" id="rsvSend" type="button"><span id="rsvSendTxt">Confirmar asistencia</span></button>
           </div>
 
-          <!-- Número de pases -->
-          <div class="rsvp-pases">
-            <label for="numPases">Número de pases</label>
-            <input type="number" id="numPases" min="1" max="20" value="1">
+          <!-- GRACIAS (oculto hasta confirmar) -->
+          <div class="rsv-gracias" id="rsvGracias" style="display:none">
+            <p class="rsv-gracias-title" id="rsvGTitle"></p>
+            <p class="rsv-gracias-sub" id="rsvGSub"></p>
+            <button class="rsv-edit" id="rsvEdit" type="button">Modificar mi respuesta</button>
           </div>
 
-          <!-- Nombres de asistentes -->
-          <div id="rsvpNombres" style="margin-bottom:24px"></div>
-
-          <button type="button" id="btnRsvp" class="btn-wa">
-            <span id="rsvp-btn-text">Confirmar</span>
-          </button>
-
-          <p id="rsvp-feedback"></p>
+          <p class="rsv-fb" id="rsvFb" role="status" aria-live="polite"></p>
 
           <div class="rsvp-deadline">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>
@@ -1231,13 +1271,25 @@ footer::after{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;b
           <circle cx="53" cy="20" r="3.5" fill="rgba(217,191,164,.1)" stroke="#D9BFA4" stroke-width=".9"/>
         </svg>
       </div>
-      <p class="gift-msg-dark rv">Comparte tus fotos y videos del día en nuestro álbum compartido. Será el recuerdo colectivo de este momento tan especial.</p>
-      <!-- PENDIENTE CLIENTE: link álbum compartido (Google Drive / iCloud) y QR -->
-      <a href="#" target="_blank" rel="noopener" class="gift-btn rv">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="flex-shrink:0"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg>
-        Subir Fotos al Álbum
-      </a>
-      <p style="font-family:var(--italiana);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(217,191,164,.38);margin-top:16px">Disponible próximamente</p>
+      <p class="gift-msg-dark rv">Ayúdanos a guardar cada momento: escanea el código o toca el botón y sube aquí las fotos y videos que tomes durante la boda.</p>
+      <!-- Álbum de Elysium: el QR abre /album → panel-invitados.vercel.app/subir/boda-valeria-y-yuliana -->
+      <div class="album-std rv" id="albumStd" data-fecha="2027-04-17">
+        <div class="album-qr"><img src="qr-album.png" alt="C&oacute;digo QR del &aacute;lbum de fotos" width="172" height="172"></div>
+        <a href="/album" class="gift-btn album-subir">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="flex-shrink:0"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg>
+          Subir mis fotos
+        </a>
+      </div>
+      <p class="album-aviso">El &aacute;lbum de fotos se habilita el d&iacute;a de la boda. Regresa aqu&iacute; y sube todas tus fotos.</p>
+      <p class="album-hint">Puedes subirlas hasta 7 d&iacute;as despu&eacute;s del evento.</p>
+      <script>
+        /* Se desbloquea solo el día del evento (la base además rechaza fotos antes de tiempo) */
+        (function(){
+          var box = document.getElementById('albumStd'); if(!box) return;
+          var p = box.getAttribute('data-fecha').split('-');
+          if(new Date() < new Date(+p[0], +p[1]-1, +p[2], 0, 0, 0)) box.classList.add('bloqueado');
+        })();
+      </script>
     </div>
   </section>
 
@@ -1643,142 +1695,243 @@ if(musicBtn){
   });
 }
 
-// ── RSVP PANEL INTEGRATION ──
+/* ═══ 9 · RSVP — Panel de Invitados (Eterna), versión "nombres asignados" ═══
+   GET  https://panel-invitados.vercel.app/api/confirmar?nombre=<para>&url_boda=<URL> → { ok, invitado }
+   POST { nombre, url_boda, estado, pases_confirmados, nombres_confirmados }
+   - Una tarjeta por persona asignada (Asistirá / No asistirá). nombres_confirmados = los que dijeron sí;
+     confirmado si asiste al menos uno, declino si nadie.
+   - Link: ?i=<token base64url "nombre|pases|menores"> (usarToken del panel) o ?para=<nombre>.
+   - Bloqueo de ronda (invitado.bloqueado / 423) y 410 invitacion_borrada. */
 (function(){
-  const PANEL_API = 'https://panel-invitados.vercel.app/api/confirmar';
-  const RSVP_URL  = 'https://boda-valeria-y-yuliana.vercel.app';
-  const DEADLINE  = new Date(2027, 0, 18, 23, 59, 59, 999);
-  const frozen    = Date.now() > DEADLINE.getTime();
+  var API = 'https://panel-invitados.vercel.app/api/confirmar';
+  var URL_BODA = 'https://boda-valeria-y-yuliana.vercel.app';
+  var DEADLINE = new Date('2027-01-18T23:59:59-06:00').getTime();   /* Xalapa; debe coincidir con el texto visible */
 
-  const btnRsvp    = document.getElementById('btnRsvp');
-  const btnText    = document.getElementById('rsvp-btn-text');
-  const numPases   = document.getElementById('numPases');
-  const nombresWrap= document.getElementById('rsvpNombres');
-  const noteEl     = document.getElementById('rsvp-pases-note');
-  const feedbackEl = document.getElementById('rsvp-feedback');
-  if(!btnRsvp||!numPases||!nombresWrap) return;
+  function $(id){ return document.getElementById(id); }
+  var paraEl = $('rsvPara'), hiEl = $('rsvHi'), boxesEl = $('rsvBoxes'), pasesNumEl = $('rsvPasesNum');
+  var notaEl = $('rsvAsigNota'), listEl = $('rsvAsig');
+  var sendBtn = $('rsvSend'), sendTxt = $('rsvSendTxt');
+  var bandejaEl = $('rsvBandeja'), graciasEl = $('rsvGracias'), gTitle = $('rsvGTitle'), gSub = $('rsvGSub'), editBtn = $('rsvEdit');
+  var fbEl = $('rsvFb');
+  if (!sendBtn || !bandejaEl || !listEl) return;
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const urlPara   = (urlParams.get('para')||'').trim();
-  const pasesParam= parseInt(urlParams.get('pases'),10);
-  let savedNames  = [];
+  var T = {
+    confirmar: 'Confirmar asistencia', actualizar: 'Actualizar respuesta', enviando: 'Enviando…', cerradas: 'Confirmaciones cerradas',
+    si: 'Asistirá', no: 'No asistirá',
+    graciasSi: '¡Gracias por confirmar!',
+    esperamos: function(n){ return 'Te esperamos con mucha ilusión, ' + n + '.'; },
+    confirmados: function(n, l){ return 'Quedaron confirmados ' + n + ' lugares: ' + l + '.'; },
+    graciasNo: 'Gracias por avisarnos',
+    graciasNoSub: 'Lamentamos que no puedan acompañarnos. Los vamos a extrañar.',
+    faltan: function(n){ return 'Por favor responde por cada persona (' + n + ' pendiente' + (n === 1 ? '' : 's') + ').'; },
+    limite: 'La fecha límite para confirmar ya pasó. Si necesitas un cambio, contacta a las novias.',
+    sinLink: 'Abre el enlace personalizado que te enviamos para poder confirmar.',
+    noDisponible: 'Esta invitación ya no está disponible. Contacta a las novias para que te envíe tu enlace.',
+    sinNombres: 'Tu invitación aún no tiene nombres asignados. Contacta a las novias.',
+    yaCerradas: 'Las confirmaciones de esta invitación ya están cerradas. Si necesitas un cambio, contacta a las novias.',
+    borrada: 'Esta invitación ya no está activa. Contacta a las novias para que te envíe un enlace nuevo.',
+    noCarga: 'No pudimos cargar tu invitación. Recarga la página.',
+    noIdentifica: 'No pudimos identificar tu invitación. Abre el enlace personalizado que te enviamos; es el único que registra tu confirmación.',
+    errEnvio: 'Hubo un problema al enviar. Inténtalo de nuevo.',
+    err: 'Sin conexión. Verifica tu internet e inténtalo de nuevo.'
+  };
 
-  if(pasesParam && pasesParam>0 && pasesParam<=20){
-    numPases.value = pasesParam;
-    numPases.setAttribute('readonly','');
-    numPases.style.opacity = '.7';
+  /* ── Parámetros del link ── */
+  function decodeInvite(tok){
+    try {
+      var b64 = tok.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      var bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return (new TextDecoder().decode(bytes).split('|')[0] || '').trim();
+    } catch(e){ return ''; }
   }
-  if(urlPara && noteEl){
-    noteEl.textContent = 'Esta invitación es para ' + urlPara;
-    noteEl.style.display = 'block';
+  var qs = new URLSearchParams(location.search);
+  var tok = qs.get('i');
+  var para = (tok ? decodeInvite(tok) : '') || (qs.get('para') || '').trim();
+
+  var asignados = [], choices = {}, respondido = false;
+  var frozen = Date.now() > DEADLINE, anulada = false, bloqueado = false;
+
+  function setFb(txt, isErr){ fbEl.textContent = txt || ''; fbEl.className = 'rsv-fb' + (isErr ? ' err' : ''); }
+  /* Sin acentos ni mayúsculas para emparejar las respuestas guardadas */
+  function clave(x){ return String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function cerrado(){ return frozen || anulada || bloqueado; }
+  function revela(el){
+    if (window.gsap) gsap.fromTo(el, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .45, ease: 'power2.out', clearProps: 'transform' });
   }
 
-  function renderNombres(n){
-    nombresWrap.innerHTML='';
-    for(let i=1;i<=n;i++){
-      const wrap=document.createElement('div');
-      wrap.className='rsvp-nombre-wrap';
-      const lbl=document.createElement('label');
-      lbl.setAttribute('for','nombre'+i);
-      lbl.textContent='Persona '+i;
-      const inp=document.createElement('input');
-      inp.type='text'; inp.id='nombre'+i;
-      inp.placeholder='Nombre completo';
-      inp.value=savedNames[i-1]||'';
-      (function(idx){ inp.addEventListener('input',function(){ savedNames[idx]=this.value; }); })(i-1);
-      wrap.appendChild(lbl); wrap.appendChild(inp);
-      nombresWrap.appendChild(wrap);
+  /* ── Encabezado y tarjetas por persona ── */
+  function pintaEncabezado(){
+    if (para){ hiEl.textContent = para; paraEl.style.display = ''; }
+    pasesNumEl.textContent = asignados.length;
+    boxesEl.style.display = asignados.length ? '' : 'none';
+  }
+  function render(){
+    listEl.innerHTML = '';
+    asignados.forEach(function(nm, idx){
+      var card = document.createElement('div');
+      card.className = 'rsv-persona';
+      if (choices[idx]) card.setAttribute('data-choice', choices[idx]);
+      var name = document.createElement('p');
+      name.className = 'rsv-persona-nombre';
+      name.textContent = nm;
+      var row = document.createElement('div');
+      row.className = 'rsv-toggle';
+      [['si', T.si, 'is-yes'], ['no', T.no, 'is-no']].forEach(function(op){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rsv-tbtn' + (choices[idx] === op[0] ? ' ' + op[2] : '');
+        b.textContent = op[1];
+        b.setAttribute('aria-pressed', choices[idx] === op[0] ? 'true' : 'false');
+        b.disabled = cerrado();
+        b.addEventListener('click', function(){
+          if (cerrado()) return;
+          choices[idx] = op[0]; setFb(''); render();
+        });
+        row.appendChild(b);
+      });
+      card.appendChild(name); card.appendChild(row);
+      listEl.appendChild(card);
+    });
+    var hay = asignados.length > 0;
+    listEl.style.display = hay ? '' : 'none';
+    notaEl.style.display = hay ? '' : 'none';
+  }
+
+  /* ── Bandeja ↔ gracias ── */
+  function mostrarGracias(estado, nombres, animar){
+    if (estado === 'confirmado' && nombres.length){
+      gTitle.textContent = T.graciasSi;
+      gSub.textContent = nombres.length === 1 ? T.esperamos(nombres[0]) : T.confirmados(nombres.length, nombres.join(', '));
+    } else {
+      gTitle.textContent = T.graciasNo;
+      gSub.textContent = T.graciasNoSub;
     }
+    bandejaEl.style.display = 'none';
+    graciasEl.style.display = '';
+    editBtn.disabled = cerrado();
+    editBtn.style.display = (anulada || bloqueado) ? 'none' : '';
+    if (animar) revela(graciasEl);
   }
-  renderNombres(parseInt(numPases.value,10)||1);
-  numPases.addEventListener('input',()=>{
-    const v=Math.min(20,Math.max(1,parseInt(numPases.value,10)||1));
-    renderNombres(v);
+  editBtn.addEventListener('click', function(){
+    if (cerrado()) return;
+    graciasEl.style.display = 'none';
+    bandejaEl.style.display = '';
+    revela(bandejaEl);
+    setFb('');
   });
 
-  // Pre-llenado si ya respondió antes
-  if(urlPara){
-    fetch(PANEL_API + '?nombre=' + encodeURIComponent(urlPara) + '&url_boda=' + encodeURIComponent(RSVP_URL))
-      .then(r=>r.json())
-      .then(resp=>{
-        const d = resp.invitado;
-        if(d && (d.estado==='confirmado' || d.estado==='declino')){
-          if(d.nombres_confirmados && d.nombres_confirmados.length){
-            savedNames = d.nombres_confirmados.slice();
-            renderNombres(parseInt(numPases.value,10)||1);
-          }
-          const radioSi = document.querySelector('input[name="asistencia"][value="si"]');
-          const radioNo = document.querySelector('input[name="asistencia"][value="no"]');
-          if(d.estado==='confirmado' && radioSi){ radioSi.checked = true; }
-          if(d.estado==='declino' && radioNo){ radioNo.checked = true; }
-          if(btnText) btnText.textContent = 'Actualizar respuesta';
-          if(feedbackEl){
-            feedbackEl.style.color='var(--gold-deep)';
-            feedbackEl.textContent = d.estado==='confirmado'
-              ? '¡Ya tienes confirmada tu asistencia! Puedes actualizar tu respuesta.'
-              : 'Ya tienes registrado que no podrás asistir. Puedes cambiar tu respuesta.';
-          }
-        }
-      })
-      .catch(()=>{});
+  function cierra(msg){
+    sendBtn.disabled = true;
+    Array.prototype.forEach.call(listEl.querySelectorAll('button'), function(b){ b.disabled = true; });
+    if (msg) setFb(msg, true);
   }
-
-  if(frozen){
-    btnRsvp.disabled = true;
-    if(btnText) btnText.textContent = 'Fecha límite alcanzada';
-    if(feedbackEl){ feedbackEl.style.color='var(--gold-deep)'; feedbackEl.textContent='La fecha para confirmar asistencia ha pasado.'; }
-    return;
-  }
-
-  btnRsvp.addEventListener('click',()=>{
-    const asistencia=document.querySelector('input[name="asistencia"]:checked');
-    const va=asistencia?asistencia.value:'si';
-    const n=parseInt(numPases.value,10)||1;
-
-    const nombres=[];
-    for(let i=1;i<=n;i++){
-      const inp=document.getElementById('nombre'+i);
-      if(inp && inp.value.trim()) nombres.push(inp.value.trim());
-    }
-
-    if(va==='si' && nombres.length===0){
-      feedbackEl.style.color='#b04a3a';
-      feedbackEl.textContent='Por favor escribe al menos un nombre.';
+  function anular(msg){ anulada = true; editBtn.style.display = 'none'; cierra(msg); }
+  function cierraPorBloqueo(){ bloqueado = true; editBtn.style.display = 'none'; sendTxt.textContent = T.cerradas; cierra(T.yaCerradas); }
+  /* Abre o cierra según la fecha del panel (también reabre si la ampliaron) */
+  function applyFreeze(){
+    if (anulada || bloqueado) return;
+    if (frozen){
+      editBtn.disabled = true;
+      sendTxt.textContent = T.cerradas;
+      cierra(T.limite);
       return;
     }
+    if (asignados.length){
+      sendBtn.disabled = false; editBtn.disabled = false;
+      sendTxt.textContent = respondido ? T.actualizar : T.confirmar;
+      render();
+    }
+  }
 
-    if(btnText) btnText.textContent='Enviando…';
-    btnRsvp.disabled=true;
-    feedbackEl.textContent=''; feedbackEl.style.color='';
+  /* ── Precarga ── */
+  sendBtn.disabled = true;
+  if (para){
+    fetch(API + '?nombre=' + encodeURIComponent(para) + '&url_boda=' + encodeURIComponent(URL_BODA))
+      .then(function(r){ return r.json(); })
+      .then(function(resp){
+        var d = resp && resp.invitado;
+        /* Sin fila: la renombraron o la borraron → pedir link nuevo, nunca crear una fantasma */
+        if (!d){ anular(T.noDisponible); return; }
+        if (d.nombre) para = String(d.nombre);
+        asignados = (Array.isArray(d.nombres_asignados) ? d.nombres_asignados : [])
+          .map(function(n){ return String(n || '').trim(); }).filter(Boolean);
+        pintaEncabezado();
+        if (!asignados.length){ anular(T.sinNombres); return; }
+        respondido = d.estado === 'confirmado' || d.estado === 'declino';
+        if (respondido){
+          var conf = (d.nombres_confirmados || []).map(clave);
+          asignados.forEach(function(nm, i){ choices[i] = d.estado === 'declino' ? 'no' : (conf.indexOf(clave(nm)) >= 0 ? 'si' : 'no'); });
+        }
+        render();
+        if (respondido){
+          mostrarGracias(d.estado, d.nombres_confirmados || [], false);   /* arranca CERRADA */
+        }
+        applyFreeze();
+        if (d.bloqueado) cierraPorBloqueo();
+      })
+      .catch(function(){
+        setFb(T.noCarga, true);
+        applyFreeze();
+      });
+  } else {
+    cierra(T.sinLink);
+  }
 
-    fetch(PANEL_API,{
-      method:'POST',
-      headers:{ 'Content-Type':'application/json' },
-      body:JSON.stringify({
-        nombre: urlPara || 'Invitado',
-        url_boda: RSVP_URL,
-        estado: va==='si' ? 'confirmado' : 'declino',
-        pases_confirmados: va==='si' ? nombres.length : 0,
-        nombres_confirmados: nombres
+  /* ── Enviar ── */
+  sendBtn.addEventListener('click', function(){
+    if (cerrado() || !para || !asignados.length) return;
+    var faltan = 0;
+    Array.prototype.forEach.call(listEl.children, function(card, i){
+      var f = !choices[i]; card.classList.toggle('rsv-falta', f); if (f) faltan++;
+    });
+    if (faltan){
+      setFb(T.faltan(faltan), true);
+      fbEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    var si = asignados.filter(function(_, i){ return choices[i] === 'si'; });
+    var estado = si.length ? 'confirmado' : 'declino';
+    sendTxt.textContent = T.enviando;
+    sendBtn.disabled = true;
+    setFb('');
+
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nombre: para,
+        url_boda: URL_BODA,
+        estado: estado,
+        pases_confirmados: si.length,
+        nombres_confirmados: si
       })
     })
-    .then(r=>r.json())
-    .then(()=>{
-      btnRsvp.disabled=false;
-      if(btnText) btnText.textContent='Actualizar respuesta';
-      feedbackEl.style.color='var(--gold-deep)';
-      feedbackEl.textContent = va==='si'
-        ? '¡Tu asistencia ha sido confirmada! Nos vemos pronto.'
-        : 'Hemos registrado que no podrás asistir. ¡Gracias por avisarnos!';
-    })
-    .catch(()=>{
-      btnRsvp.disabled=false;
-      if(btnText) btnText.textContent='Confirmar';
-      feedbackEl.style.color='#b04a3a';
-      feedbackEl.textContent='Error de conexión. Intenta de nuevo.';
-    });
+      .then(function(r){ return r.json().catch(function(){ return null; }).then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function(res){
+        sendBtn.disabled = false;
+        /* Solo se da por registrada si el panel la guardó de verdad */
+        if (res.ok && res.d && res.d.ok){
+          respondido = true;
+          sendTxt.textContent = T.actualizar;
+          mostrarGracias(estado, si, true);
+          return;
+        }
+        sendTxt.textContent = respondido ? T.actualizar : T.confirmar;
+        var err = res.d && res.d.error;
+        if (res.status === 423 || err === 'respuestas_cerradas'){ cierraPorBloqueo(); return; }
+        if (res.status === 410 || err === 'invitacion_borrada'){ anular(T.borrada); return; }
+        setFb(err === 'no_match' ? T.noIdentifica : T.errEnvio, true);
+      })
+      .catch(function(){
+        sendBtn.disabled = false;
+        sendTxt.textContent = respondido ? T.actualizar : T.confirmar;
+        setFb(T.err, true);
+      });
   });
 })();
+
 
 // ── VERSE / INVITATION ──
 (function(){
